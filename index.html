@@ -3,90 +3,131 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="ElectroZone - Shop the latest electronics: phones, laptops, TVs, cameras, audio and gaming gear" />
-    <title>ElectroZone — Electronics Store</title>
+    <meta
+      name="description"
+      content="Shop phones, laptops, TVs, cameras, audio, and gaming gear at PAL & MAAN ELECTRONICS."
+    />
+    <meta name="theme-color" content="#f7f8fa" />
+    <title>PAL &amp; MAAN ELECTRONICS | Everyday tech, made better</title>
     <link rel="stylesheet" href="style.css" />
     <script src="app.js" defer></script>
   </head>
   <body>
+    <div class="announcement">
+      <p>Good tech. Great prices. Right here in one place.</p>
+    </div>
 
-    <!-- ── Navigation ─────────────────────────────────────────────── -->
-    <nav class="navbar" role="navigation" aria-label="Main navigation">
-      <span class="logo">⚡ ElectroZone</span>
+    <header class="navbar">
+      <a class="logo" href="#" aria-label="PAL & MAAN ELECTRONICS home">
+        <span class="logo-mark" aria-hidden="true">P<span>&amp;</span>M</span>
+        <span class="logo-name">PAL &amp; MAAN <strong>ELECTRONICS</strong></span>
+      </a>
 
-      <input
-        type="text"
-        id="search-input"
-        placeholder="Search products..."
-        aria-label="Search products"
-        oninput="handleSearch(event)"
-      />
+      <label class="search-wrap">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Search phones, laptops, audio..."
+          aria-label="Search products"
+        />
+        <span class="search-shortcut" aria-hidden="true">⌘ K</span>
+      </label>
 
-      <button id="cart-btn" aria-label="Open cart" onclick="toggleCart()">
-        🛒 <span class="cart-badge" id="cart-badge">0</span>
+      <button id="cart-btn" class="cart-button" aria-label="Open shopping cart">
+        <span aria-hidden="true">🛍</span>
+        <span class="cart-label">Cart</span>
+        <span class="cart-badge" id="cart-badge">0</span>
       </button>
-    </nav>
+    </header>
 
-    <!-- ── Hero ───────────────────────────────────────────────────── -->
     <main id="main-content">
-    <section class="hero">
-      <h1>Next-Gen Electronics, Delivered to You</h1>
-      <p>Explore the latest phones, laptops, TVs, cameras, audio gear, and gaming consoles — all in one place.</p>
-      <button class="cta-btn" onclick="scrollToCatalog()">Shop Now</button>
-    </section>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR EVERYDAY TECH STORE</span>
+          <h1 id="hero-title">A little more <span>brilliant.</span></h1>
+          <p>
+            Find the tech you love, from the latest phones to feel-good audio.
+            Great picks, honest prices, all in one place.
+          </p>
+          <button class="cta-btn" onclick="scrollToCatalog()">
+            Explore products <span aria-hidden="true">→</span>
+          </button>
+          <div class="hero-note">
+            <span class="hero-note-icon" aria-hidden="true">✦</span>
+            <span>Thoughtful picks for work, play, and everything in between.</span>
+          </div>
+        </div>
 
-    <!-- ── Filter Bar ─────────────────────────────────────────────── -->
-    <div class="filter-bar" id="filter-bar">
-      <!-- Populated by renderFilters() in app.js -->
-    </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-orbit orbit-one"></div>
+          <div class="hero-orbit orbit-two"></div>
+          <div class="hero-product hero-phone">📱</div>
+          <div class="hero-product hero-headphones">🎧</div>
+          <div class="hero-product hero-laptop">💻</div>
+          <div class="hero-spark spark-one">✦</div>
+          <div class="hero-spark spark-two">✧</div>
+          <div class="hero-caption"><span>THE GOOD STUFF</span><strong>Starts here.</strong></div>
+        </div>
+      </section>
 
-    <!-- ── Catalog Grid ───────────────────────────────────────────── -->
-    <div class="catalog" id="catalog" role="region" aria-label="Product catalog">
-      <!-- Populated by renderCatalog() in app.js -->
-    </div>
+      <section class="perks" aria-label="Why shop with us">
+        <div class="perk">
+          <span class="perk-icon" aria-hidden="true">✳</span>
+          <span><strong>Handpicked tech</strong><small>For everyday living</small></span>
+        </div>
+        <div class="perk">
+          <span class="perk-icon" aria-hidden="true">♡</span>
+          <span><strong>Prices you'll love</strong><small>Big-brand favourites</small></span>
+        </div>
+        <div class="perk">
+          <span class="perk-icon" aria-hidden="true">⌁</span>
+          <span><strong>Here to help</strong><small>Find your next favourite</small></span>
+        </div>
+      </section>
+
+      <section class="shop-section" aria-labelledby="shop-title">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow section-eyebrow">THE GOOD STUFF</span>
+            <h2 id="shop-title">Find your next favourite.</h2>
+          </div>
+          <p>Good things for every kind of day.</p>
+        </div>
+
+        <div class="filter-bar" id="filter-bar" aria-label="Filter products by category"></div>
+        <div class="catalog" id="catalog" role="region" aria-label="Product catalog" aria-live="polite"></div>
+      </section>
     </main>
 
-    <!-- ── Product Detail Modal ───────────────────────────────────── -->
     <div class="modal-overlay" id="modal-overlay">
       <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <button class="modal-close" id="modal-close" aria-label="Close modal">✕</button>
-        <div class="modal-body" id="modal-body">
-          <!-- Populated by openModal() in app.js -->
-        </div>
+        <button class="modal-close" id="modal-close" aria-label="Close product details">×</button>
+        <div class="modal-body" id="modal-body"></div>
       </div>
     </div>
 
-    <!-- ── Cart Sidebar ───────────────────────────────────────────── -->
-    <div class="cart-sidebar" id="cart-sidebar" aria-label="Shopping cart">
+    <aside class="cart-sidebar" id="cart-sidebar" aria-label="Shopping cart" aria-hidden="true">
       <div class="cart-sidebar-header">
-        <h2>Your Cart</h2>
-        <button class="cart-close-btn" id="cart-close" aria-label="Close cart" onclick="toggleCart()">✕</button>
+        <div>
+          <span class="eyebrow section-eyebrow">PAL &amp; MAAN</span>
+          <h2>Your cart</h2>
+        </div>
+        <button class="cart-close-btn" id="cart-close" aria-label="Close cart">×</button>
       </div>
-
-      <div id="cart-items">
-        <!-- Populated by renderCart() in app.js -->
-      </div>
-
-      <div class="cart-total" id="cart-total">
-        <!-- Populated by renderCart() in app.js -->
-      </div>
-    </div>
-
-    <!-- Cart backdrop — click to close sidebar -->
-    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
-
-    <!-- ── Toast Notification ─────────────────────────────────────── -->
+      <div id="cart-items"></div>
+      <div class="cart-total" id="cart-total"></div>
+    </aside>
+    <div class="cart-overlay" id="cart-overlay"></div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <!-- ── Footer ─────────────────────────────────────────────────── -->
     <footer class="footer">
-      <p>© 2024 ElectroZone. All rights reserved.</p>
-      <nav class="footer-links" aria-label="Footer navigation">
-        <a href="#">About</a>
-        <a href="#">Contact</a>
-        <a href="#">Privacy Policy</a>
-      </nav>
+      <a class="logo footer-logo" href="#" aria-label="PAL & MAAN ELECTRONICS home">
+        <span class="logo-mark" aria-hidden="true">P<span>&amp;</span>M</span>
+        <span class="logo-name">PAL &amp; MAAN <strong>ELECTRONICS</strong></span>
+      </a>
+      <p>Good tech for your everyday. © <span id="current-year"></span> PAL &amp; MAAN ELECTRONICS.</p>
+      <a href="mailto:hello@palmaanelectronics.com">Get in touch <span aria-hidden="true">↗</span></a>
     </footer>
-
   </body>
 </html>

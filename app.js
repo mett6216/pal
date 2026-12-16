@@ -267,6 +267,9 @@ function createProductCard(product) {
   const stars = '★'.repeat(Math.round(product.rating)) + '☆'.repeat(5 - Math.round(product.rating));
   const article = document.createElement('article');
   article.className = 'product-card';
+  article.tabIndex = 0;
+  article.setAttribute('role', 'button');
+  article.setAttribute('aria-label', `View ${product.name} details`);
   article.innerHTML = `
     <div class="card-image">${product.image}</div>
     <div class="card-body">
@@ -277,6 +280,12 @@ function createProductCard(product) {
     </div>
   `;
   article.addEventListener('click', () => openModal(product));
+  article.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      openModal(product);
+    }
+  });
   return article;
 }
 
@@ -370,7 +379,7 @@ function renderCart() {
 
 function saveCart() {
   try {
-    localStorage.setItem('electrozone-cart', JSON.stringify(cart));
+    localStorage.setItem('palmaan-electronics-cart', JSON.stringify(cart));
   } catch (e) {
     // localStorage unavailable (e.g. private mode); cart still works in-memory
   }
@@ -378,7 +387,7 @@ function saveCart() {
 
 function loadCart() {
   try {
-    const stored = localStorage.getItem('electrozone-cart');
+    const stored = localStorage.getItem('palmaan-electronics-cart');
     if (stored) {
       cart = JSON.parse(stored);
     }
@@ -397,11 +406,13 @@ function toggleCart() {
   const isOpen = sidebar.classList.contains('open');
   if (isOpen) {
     sidebar.classList.remove('open');
+    sidebar.setAttribute('aria-hidden', 'true');
     overlay.classList.remove('visible');
     document.body.style.overflow = '';
   } else {
     renderCart();
     sidebar.classList.add('open');
+    sidebar.setAttribute('aria-hidden', 'false');
     overlay.classList.add('visible');
     document.body.style.overflow = 'hidden';
   }
@@ -423,6 +434,7 @@ function showToast(message) {
 // ============================================================
 
 document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('current-year').textContent = new Date().getFullYear();
   loadCart();
   updateCartBadge();
   renderFilters();
@@ -439,6 +451,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target === document.getElementById('modal-overlay')) closeModal();
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeModal();
+    if (e.key === 'Escape') {
+      closeModal();
+      const sidebar = document.getElementById('cart-sidebar');
+      if (sidebar.classList.contains('open')) toggleCart();
+    }
   });
 });
