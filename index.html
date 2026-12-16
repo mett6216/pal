@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ElectroZone - Shop the latest electronics: phones, laptops, TVs, cameras, audio and gaming gear" />
+    <title>ElectroZone — Electronics Store</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+
+    <!-- ── Navigation ─────────────────────────────────────────────── -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+      <span class="logo">⚡ ElectroZone</span>
+
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Search products..."
+        aria-label="Search products"
+        oninput="handleSearch(event)"
+      />
+
+      <button id="cart-btn" aria-label="Open cart" onclick="toggleCart()">
+        🛒 <span class="cart-badge" id="cart-badge">0</span>
+      </button>
+    </nav>
+
+    <!-- ── Hero ───────────────────────────────────────────────────── -->
+    <main id="main-content">
+    <section class="hero">
+      <h1>Next-Gen Electronics, Delivered to You</h1>
+      <p>Explore the latest phones, laptops, TVs, cameras, audio gear, and gaming consoles — all in one place.</p>
+      <button class="cta-btn" onclick="scrollToCatalog()">Shop Now</button>
+    </section>
+
+    <!-- ── Filter Bar ─────────────────────────────────────────────── -->
+    <div class="filter-bar" id="filter-bar">
+      <!-- Populated by renderFilters() in app.js -->
+    </div>
+
+    <!-- ── Catalog Grid ───────────────────────────────────────────── -->
+    <div class="catalog" id="catalog" role="region" aria-label="Product catalog">
+      <!-- Populated by renderCatalog() in app.js -->
+    </div>
+    </main>
+
+    <!-- ── Product Detail Modal ───────────────────────────────────── -->
+    <div class="modal-overlay" id="modal-overlay">
+      <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" id="modal-close" aria-label="Close modal">✕</button>
+        <div class="modal-body" id="modal-body">
+          <!-- Populated by openModal() in app.js -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Cart Sidebar ───────────────────────────────────────────── -->
+    <div class="cart-sidebar" id="cart-sidebar" aria-label="Shopping cart">
+      <div class="cart-sidebar-header">
+        <h2>Your Cart</h2>
+        <button class="cart-close-btn" id="cart-close" aria-label="Close cart" onclick="toggleCart()">✕</button>
+      </div>
+
+      <div id="cart-items">
+        <!-- Populated by renderCart() in app.js -->
+      </div>
+
+      <div class="cart-total" id="cart-total">
+        <!-- Populated by renderCart() in app.js -->
+      </div>
+    </div>
+
+    <!-- Cart backdrop — click to close sidebar -->
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+
+    <!-- ── Toast Notification ─────────────────────────────────────── -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- ── Footer ─────────────────────────────────────────────────── -->
+    <footer class="footer">
+      <p>© 2024 ElectroZone. All rights reserved.</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy Policy</a>
+      </nav>
+    </footer>
+
+  </body>
+</html>
